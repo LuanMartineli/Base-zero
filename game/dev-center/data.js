@@ -390,6 +390,16 @@ const builds=[
   "hash": "4a4db4844faff01922dff8db2d2187e21cca447691be85eedbc379ba145468d5"
  },
  {
+  "old": "V41.6",
+  "id": "V37.9",
+  "title": "V1 e V2 com estrutura leve e mais volume",
+  "cat": "Visual",
+  "parent": "V37.8",
+  "branch": "Principal",
+  "url": "builds/v41.6.html?fase=2&visual=dupla",
+  "hash": "5478314f781e88ba20d04a9bc8388c0b477bd10b5587fc7304815c9d73f53d5b"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",

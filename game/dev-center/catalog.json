@@ -1,7 +1,7 @@
 {
   "format": 1,
   "assets": {
-    "data.js": "8b43c1e09d6c66f3c7ee6b459d0e2197f1014614a81f9d3c20155056450969f8",
+    "data.js": "4101eacfc82c3a7a31f8176faa8b481f8f377d876522e8e95c3976bbe4d60383",
     "builds/barricade41.js": "fde704aa32e85dafdc1a72a1853704a41d9d2aee33d4ec400f0c4973759213ab",
     "builds/barricade411.js": "7c92568e13ca939340825fdcf4b67f199f9a453c61cd2071055f78ca57a34144",
     "builds/city.js": "3c54c87ae5e2a072dea9bb46d3badca102b9d0e681f9e22e9787f2ee247e1bb9",
@@ -13,6 +13,7 @@
     "builds/pickup40.js": "e30774101e5d348a1e85aef6d56f865092dd9c4a9de97880c5ca38c7fa17b60f",
     "builds/robots414.js": "5779c6f1f3f853c39d185c7dfc74a7ccb878e7d49dd50c73a6b2a66346c75dbb",
     "builds/robots415.js": "4bac42d6c4b2c2b64a5b15ce26d0ca228d56bee49e0c878f75abcea3b9ca2ce7",
+    "builds/robots416.js": "1b1270b9bc930d592ac4bd8d7f410911ee7d510f03aa26bc57c6096ed6942789",
     "builds/shots413.js": "3bbd9944a7f1f711b888f3be49964ae849add86957e7d4b95cbd320ea1b2bd9e",
     "builds/t.js": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
     "builds/v10.html": "e6eda5dd6a9e6f5994597a7cc304b0d22191c1ac0ef032a36762a15b02de0be9",
@@ -51,6 +52,7 @@
     "builds/v41.3.html": "adb947cfa7f02c0adcc7351044407dd6636e54a3a6232f217bbc8143ac3dbdb0",
     "builds/v41.4.html": "25212a20729c02c7d4855a1de5035a7ec8f7d7f026d462259dcea1884a9de6a6",
     "builds/v41.5.html": "daa4b9cf3bdb08d65fc2fd840fbfe5b4a920b8391edaea376550faf8c4499ca4",
+    "builds/v41.6.html": "b1c7967408e215db211978d000da75e4dbf826e4b83b572bf7048603e3655853",
     "builds/v41.html": "ddf0c7461d2d230d2a82b813072f9d651d22733801fdeea1df70eb4b3778aea7",
     "builds/v42.1.html": "4007ce92ee426ae9abd813d989354f6e4c0e1c04acb67f734c440715bd70df76",
     "builds/v42.html": "951e38d1d40fd4c47162abcac250e9690b940bccb80e7f0d659e0cc175fd9a76",
