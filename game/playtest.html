@@ -1,0 +1,304 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Base Zero • Mostruário V1–V10</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;background:#0c1016;color:white;font: bold 14px Arial;display:grid;place-items:center;height:100dvh}
+main{width:min(100vw,60dvh);height:100dvh;position:relative;overflow:hidden;background:#9c9994}
+canvas{position:absolute;inset:0}
+header,footer{position:absolute;left:3%;right:3%;z-index:3;background:#10161eed;border:1px solid #ffffff28;padding:10px;border-radius:15px}
+header{top:2%;display:flex;gap:6px;align-items:center}
+footer{bottom:2%;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+button{background:#25303e;color:white;border:none;border-radius:8px;font:bold 14px Arial;padding:0;min-height:37px;cursor:pointer}
+header button{width:38px;font-size:17px}
+#title{flex:1;min-width:0}
+small{display:block;font-size:10px;color:#b8c8d7;letter-spacing:1px;margin-bottom:4px}
+#tag{font-size:clamp(12px,3.4vw,17px)}
+footer button{border-bottom:3px solid var(--tone)}
+footer button[aria-pressed=true]{color:#101722;background:var(--tone)}
+#go{position:absolute;z-index:3;width:74%;left:13%;top:53%;background:#c2f566;color:#101719;min-height:46px;font-size:16px;box-shadow:0 4px 0 #506b27}
+#hint{position:absolute;z-index:2;top:13%;text-align:center;width:100%;pointer-events:none}
+#hint span{display:inline-block;padding:6px 10px;border-radius:9px;background:#10161edb;font-size:12px}
+.badge{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-100%);font-size:clamp(10px,2.8vw,13px);border-bottom:2px solid var(--tone);background:#10161ef2;border-radius:6px;padding:4px 4px;white-space:nowrap}
+@media(max-height:620px){footer button{min-height:27px}footer,header{padding:5px}#hint{top:15%}}
+</style><main><header><div id=title><small>BASE ZERO / V37.10</small><div id=tag></div></div><button id=sound aria-label="Som">🔊</button><button id=pause aria-label="Pausa">II</button></header>
+<div id=hint><span></span></div><button id=go>INICIAR TESTE</button><footer></footer></main>
+<script type=module>
+import * as T from './t.js'
+const $=s=>document.querySelector(s),main=$('main'),go=$('#go'),tag=$('#tag'),pause=$('#pause'),scene=new T.Scene,c=new T.PerspectiveCamera(57,1,.1,150),r=new T.WebGLRenderer({alpha:true,antialias:true})
+main.append(r.domElement);r.setPixelRatio(Math.min(devicePixelRatio,2))
+function resize(){c.aspect=main.clientWidth/main.clientHeight;c.fov=Math.max(57,2*Math.atan(.24/c.aspect)*180/Math.PI);c.updateProjectionMatrix();r.setSize(main.clientWidth,main.clientHeight)}
+onresize=resize;resize();c.position.set(0,10,11);c.lookAt(0,0,-5);scene.fog=new T.FogExp2(0xb6a69d,.018)
+scene.add(new T.HemisphereLight(0xfffaff,0xa59bea,1.9));let light=new T.DirectionalLight(0xffeed1,2.2);light.position.set(-6,10,4);scene.add(light)
+const cube=new T.BoxGeometry,materials={}
+function box(p,x,y,z,w,h,d,color){let m=new T.Mesh(cube,materials[color]??=new T.MeshStandardMaterial({color}));m.scale.set(w,h,d);m.position.set(x,y,z);p.add(m);return m}
+function group(p,x,z){let g=new T.Group;p.add(g);g.position.set(x,0,z);return g}
+import {buildCity} from './city40.js'
+const animateCity=buildCity(T,scene)
+import {robotFactory,palette} from './robots3710.js'
+const scout=robotFactory(T,scene)
+function bot(p,x,z,color,bad=false){
+let g=group(p,x,z);if(bad)g.rotation.y=Math.PI
+let dark=0x112247
+box(g,0,.49,0,.46,.44,.31,color);box(g,0,.86,0,.58,.43,.49,color);box(g,0,.85,-.245,.49,.23,.06,dark)
+for(let s of [-1,1]){
+box(g,s*.12,.85,-.28,.12,.07,.02,bad?0xffee44:0x39ffff)
+box(g,s*.29,.5,-.1,.15,.23,.4,dark);box(g,s*.29,.58,0,.17,.17,.21,color)
+if(bad)box(g,s*.22,1.12,0,.1,.24,.12,0xffca42).rotation.z=-s*.4
+}
+box(g,0,.5,.18,.32,.31,.15,dark);box(g,0,.52,.263,.2,.08,.02,0x23ffff)
+g.feet=[-1,1].map(s=>box(g,s*.14,.16,0,.18,.31,.23,dark))
+let shadow=new T.Mesh(new T.CircleGeometry(.43,16),new T.MeshBasicMaterial({color:0x141735,transparent:true,opacity:.55}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.03;g.add(shadow);return g}
+const base=group(scene,0,2.5)
+import {barricade} from './barricade411.js'
+const guns=barricade(T,base,box,group)
+function atlas(){
+ const g=group(scene,0,-23)
+ const dark=0x14233b,metal=0x637990,gold=0xff9917,light=0x51ffff
+ function plate(x,y,z,w,h,d,col,angle=0){
+   const m=box(g,x,y,z,w,h,d,col)
+   m.rotation.z=angle
+   return m
+ }
+ plate(0,.55,0,.58,.49,.37,dark)
+ plate(0,.78,.05,.72,.24,.43,metal)
+ plate(0,1.02,0,.46,.32,.4,dark)
+ plate(0,1.12,0,.55,.1,.43,gold)
+ plate(0,1.02,.22,.38,.055,.05,light)
+ plate(0,.71,.29,.23,.23,.12,dark,Math.PI/4)
+ plate(0,.71,.36,.14,.14,.06,light,Math.PI/4)
+ g.feet=[]
+ for(const a of [-1,1]){
+   plate(a*.36,.95,-.14,.14,.52,.18,metal,-a*.24)
+   plate(a*.42,.81,0,.28,.29,.43,gold,-a*.12)
+   plate(a*.44,.54,0,.22,.37,.29,dark)
+   plate(a*.46,.44,.09,.25,.27,.36,metal)
+   for(let j=0;j<3;j++)plate(a*.46,.38+.06*j,.285,.16,.026,.02,light)
+   g.feet.push(plate(a*.2,.175,0,.26,.35,.38,metal))
+   plate(a*.2,.28,.2,.22,.11,.08,gold)
+ }
+ g.scale.setScalar(2.6)
+ return g
+}
+const soundButton=$('#sound')
+let audio,shotClip,hitClip,muted=false,lastHit=-1
+import {samples} from './shots413.js'
+let shotIndex=0
+function recordedClip(encoded){
+ const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0))
+ const pcm=new DataView(bytes.buffer)
+ const clip=audio.createBuffer(1,bytes.length/2,32000)
+ const out=clip.getChannelData(0)
+ for(let i=0;i<out.length;i++)out[i]=pcm.getInt16(i*2,true)/32768
+ return clip
+}
+function makeHit(){
+ const rate=audio.sampleRate
+ const buffer=audio.createBuffer(1,Math.ceil(rate*.155),rate)
+ const samples=buffer.getChannelData(0)
+ let body=0,air=0
+ const modes=[[891,.34,33],[1627,.52,40],[2543,.38,29],[3961,.25,54],[5730,.18,82]]
+ for(let i=0;i<samples.length;i++){
+   const t=i/rate,n=Math.random()*2-1
+   const fade=Math.min(1,t*9000,(samples.length-i)/(.008*rate))
+   body+=(n-body)*(1-Math.exp(-8700/rate))
+   air+=(n-air)*(1-Math.exp(-31000/rate))
+
+     let ring=0
+     for(const [freq,amp,decay] of modes)ring+=amp*Math.sin(2*Math.PI*freq*t)*Math.exp(-decay*t)
+     samples[i]=fade*Math.tanh(ring+1.9*(air-body)*Math.exp(-320*t))
+ }
+ return buffer
+}
+function enableSound(){
+ if(muted||!window.AudioContext)return
+ try{
+   if(!audio){
+     audio=new AudioContext()
+     shotClip=samples.map(recordedClip)
+     hitClip=makeHit()
+   }
+   if(audio.state!=='running')audio.resume().catch(()=>{})
+ }catch{audio=null}
+}
+function playEffect(hit=false){
+ if(!audio||muted)return
+ const now=audio.currentTime
+ if(hit&&now-lastHit<.035)return
+ if(hit)lastHit=now
+ const count=hit?1:units
+ for(let i=0;i<count;i++){
+   const src=audio.createBufferSource(),gain=audio.createGain()
+   src.buffer=hit?hitClip:shotClip[shotIndex++%shotClip.length]
+   src.playbackRate.value=[1,.87,1.13][i]*(.97+Math.random()*.06)
+   gain.gain.value=hit?.032:(i?.071:.255)*(time<turboEnd?.8:1)
+   src.connect(gain).connect(audio.destination)
+   src.start(now+i*.009)
+ }
+}
+soundButton.onclick=()=>{
+ muted=!muted
+ soundButton.textContent=muted?'🔇':'🔊'
+ soundButton.setAttribute('aria-label',muted?'Ativar som':'Silenciar')
+ enableSound()
+}
+function fire(){
+ if(!aim||clock>0||aim.cool>time)return
+ playEffect()
+ clock=turboEnd>time?.05:.10
+ const p=aim.g.position
+ const facingBoss=units===2&&!aim.el&&enemies.some(e=>e.update&&e.life>0&&Math.abs(p.x-e.g.position.x)<=1.25&&p.z<=e.g.position.z+1.5)
+ const originX=facingBoss?0:guns[0].position.x
+ const dir=new T.Vector3(p.x-originX,0,p.z-2.3).normalize()
+ for(let i=0;i<units;i++){
+   const gun=guns[i]
+   // Preserve the V41 collision path. Only the tracer starts at the visual tip.
+   const g=group(scene,gun.position.x,2.3)
+   g.position.y=.62
+   gun.rotation.y=g.rotation.y=Math.atan2(-dir.x,-dir.z)
+   const origin=gun.muzzlePoint.getWorldPosition(new T.Vector3())
+   gun.pendingFlash=true
+   gun.muzzleFlash.scale.setScalar(.54)
+   const tracer=box(g,0,0,0,.12,.12,.68,turboEnd>time?0xff79fc:0x55ffff)
+   const offset=g.worldToLocal(origin)
+   tracer.position.copy(offset)
+   tracer.position.z-=.34
+   shots.push({g,tracer,offset,born:time,dir,turbo:time<turboEnd,damage:boosted()?1.2:1,rank:units,bonus:i===0&&aim.el?aim:null,hits:new Set()})
+ }
+}
+const flash=new T.MeshBasicMaterial({color:0xfff6b8})
+function react(e,turbo){
+ e.hit=time
+ // Keep the armor visible between hits, even at full Turbo speed.
+ if(level===6&&e.update&&turbo&&time-e.flashAt<.14)return
+ e.flashAt=time
+ e.g.traverse(part=>{if(part.geometry===cube||part.userData.shell){
+   part.original??=part.material
+   part.material=flash
+ }})
+}
+function animateHit(e){
+ if(e.hit===undefined)return
+ const t=Math.min(1,(time-e.hit)/.18)
+ e.g.rotation.x=.16*Math.sin(t*Math.PI)
+ e.g.position.y=.09*Math.sin(t*Math.PI)
+ if(time-e.flashAt>(level===6&&e.update ? .022 : .18*.31))e.g.traverse(part=>{if(part.original)part.material=part.original})
+ if(t===1)e.hit=undefined
+}
+const units=1,turboEnd=0,boosted=()=>false,level=1
+let time=0,aim=null,clock=0,shots=[],enemies=[],stage=0,running=false,done=false,delay=0
+const names=['Branco-gelo','Azul-claro','Verde-menta','Verde-esmeralda','Azul-cobalto','Roxo','Amarelo','Laranja','Laranja-avermelhado','Vermelho','Chefões']
+const nav=$('footer'),hint=$('#hint span'),gun=guns[0]
+guns.slice(1).forEach(g=>g.visible=false)
+function clearShots(){
+ aim=null;clock=0;gun.rotation.y=0;gun.pendingFlash=false;gun.muzzleFlash.visible=false
+ for(const shot of shots)scene.remove(shot.g)
+ shots=[]
+}
+function start(i,play){
+ clearShots()
+ for(const e of enemies){scene.remove(e.g);e.badge.remove()}
+ enemies=[];stage=i;done=false;delay=0
+ const boss=i===10
+ tag.textContent=boss?'Rodada extra · Chefões':'V'+(i+1)+' · '+names[i]
+ tag.style.color=palette[i]||'#f4c36c'
+ for(const [n,b] of [...nav.children].entries())b.setAttribute('aria-pressed',String(n===i))
+ for(let j=0;j<3;j++){
+  const life=boss?[57,76,100][j]:2+i*3+j
+  const x=(j-1)*(boss?2.52:2.15)
+  const g=boss?(j===2?atlas():bot(scene,x,-10,0xbf1452,true)):scout(x,-6,life)
+  g.position.set(x,0,boss?-9:-6)
+  g.scale.setScalar(boss?1.81:.91+.025*i)
+  const badge=document.createElement('div');badge.className='badge';badge.style.setProperty('--tone',palette[i]||'#ffd570');main.append(badge)
+  enemies.push({g,life,badge,name:boss?['Inter.','Final','Atlas'][j]:'V'+(i+1)+'.'+(j+1)})
+ }
+ toggle(play)
+}
+function toggle(run){
+ aim=null;running=run;go.hidden=run;pause.disabled=done;pause.textContent=run?'II':'▶'
+ go.textContent=done?'REPETIR TESTE':time?'CONTINUAR':'INICIAR TESTE'
+ hint.textContent=done?'Teste concluído • Escolha um grupo para rever':run?'Segure e arraste para mirar • Base protegida':'Escolha um grupo ou jogue em sequência'
+}
+for(let i=0;i<=11;i++){
+ const b=document.createElement('button');b.textContent=i===11?'↺':i===10?'Elite':'V'+(i+1)
+ b.style.setProperty('--tone',palette[i]||'#ffd570')
+ b.title=names[i]||'Repetir grupo'
+ b.onclick=()=>{enableSound();start(i===11?stage:i,true)}
+ nav.append(b)
+}
+go.onclick=()=>{enableSound();if(done)start(0,true);else toggle(true)}
+pause.onclick=()=>{enableSound();toggle(!running)}
+document.onvisibilitychange=()=>{if(document.hidden&&running)toggle(false)}
+const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),-.62)
+function point(e){
+ const rect=main.getBoundingClientRect()
+ const p=new T.Vector3()
+ ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},c)
+ ray.ray.intersectPlane(plane,p);p.z=Math.min(p.z,1.4)
+ // Account for the height of each model when a finger touches its upper half.
+ for(const e of enemies){
+  const pos=e.g.position,scale=e.g.scale.x
+  const head=pos.clone().setY(1.34*scale).project(c),foot=pos.clone().project(c)
+  const x=2*(e.clientX-rect.left)/rect.width-1,y=1-2*(e.clientY-rect.top)/rect.height
+  const k=Math.max(0,Math.min(1,(y-foot.y)/(head.y-foot.y)))
+  const w=pos.clone();w.x+=scale*(stage===10?.48:.33);w.project(c)
+  if(y>=foot.y&&y<=head.y&&Math.abs(x-(foot.x+(head.x-foot.x)*k))<=w.x-foot.x){
+   p.copy(pos);break
+  }
+ }
+ aim={g:{position:p}}
+}
+const canvas=r.domElement
+canvas.onpointerdown=e=>{if(running&&e.isPrimary&&!delay){canvas.setPointerCapture(e.pointerId);point(e);fire()}}
+canvas.onpointermove=e=>{if(aim&&e.isPrimary)point(e)}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.isPrimary)aim=null}
+function step(dt){
+ time+=dt
+ if(delay){
+  if(time>=delay){
+   if(stage===10){done=true;toggle(false)}
+   else start(stage+1,true)
+  }
+  return
+ }
+ for(const e of enemies){
+  const g=e.g,stop=stage===10?-4:-.5
+  if(g.position.z<stop){
+   g.position.z=Math.min(stop,g.position.z+dt*.86)
+   if(g.walk)g.walk(time);else g.feet.forEach((f,j)=>f.position.z=Math.sin(time*10+j*Math.PI)*.13)
+   if(g.position.z===stop&&g.walk)for(const limb of g.children.slice(3)){limb.rotation.x=0;if(limb.children[0])limb.children[0].rotation.x=0}
+  }
+  animateHit(e)
+ }
+ clock-=dt;fire()
+ shots=shots.filter(({g,dir,offset,tracer,born})=>{
+  const p=g.position,seg=new T.Line3(p.clone(),p.addScaledVector(dir,38*dt))
+  if(!tracer.started){tracer.started=true;tracer.position.z+=dt*38}
+  else{const f=Math.max(0,1-(time-born)*6);tracer.position.copy(offset).multiplyScalar(f);tracer.position.z-=.34*f}
+  for(const e of enemies){
+   const center=e.g.position.clone().setY(.62)
+   if(!e.life||seg.closestPointToPoint(center,true,new T.Vector3()).distanceTo(center)>(stage===10?.94:.52))continue
+   e.life--;playEffect(true);react(e,false)
+   if(!e.life){scene.remove(e.g);e.badge.remove()}
+   scene.remove(g);return false
+  }
+  if(p.z< -24||Math.abs(p.x)>6){scene.remove(g);return false}
+  return true
+ })
+ enemies=enemies.filter(e=>e.life)
+ if(!enemies.length){clearShots();delay=time+.69}
+}
+let last=0
+function draw(t){
+ const dt=Math.min(.06,(t-last)/1000);last=t;c.updateMatrixWorld()
+ if(running)step(dt)
+ if(gun.pendingFlash){gun.pendingFlash=false;gun.litUntil=time+.042}
+ gun.muzzleFlash.visible=running&&!delay&&time<gun.litUntil
+ for(const e of enemies){
+  const v=e.g.position.clone().setY(1.42*e.g.scale.x).project(c)
+  e.badge.style.left=(v.x+1)*50+'%';e.badge.style.top=(1-v.y)*50+'%'
+  const str=e.name+' · '+e.life+' HP'
+  if(e.badge.textContent!==str)e.badge.textContent=str
+ }
+ animateCity(t/1000);r.render(scene,c);requestAnimationFrame(draw)
+}
+start(0,false);draw(0)
+</script></html>

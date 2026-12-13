@@ -400,6 +400,16 @@ const builds=[
   "hash": "5478314f781e88ba20d04a9bc8388c0b477bd10b5587fc7304815c9d73f53d5b"
  },
  {
+  "old": "V41.7",
+  "id": "V37.10",
+  "title": "Playtest · 30 robôs e chefões",
+  "cat": "Visual",
+  "parent": "V37.9",
+  "branch": "Principal",
+  "url": "builds/playtest.html",
+  "hash": "96c3fb6534929c3de48a6c42f8ff3e7a273151af33be64415cee3ab8bee219a3"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",
