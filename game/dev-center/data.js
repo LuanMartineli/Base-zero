@@ -430,6 +430,16 @@ const builds=[
   "hash": "37d18d528f29d6f9614156423f92937011fbcd139c2320b1a94e33863e92a8e4"
  },
  {
+  "old": "V41.10",
+  "id": "V37.13",
+  "title": "Playtest 3D · Soldado urbano e 30 robôs",
+  "cat": "Visual",
+  "parent": "V37.12",
+  "branch": "Principal",
+  "url": "builds/v37.13.html",
+  "hash": "0eda4306ef746a18479431429ca7ee2a3538752dcbe9dd837088519896a0a7d7"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",

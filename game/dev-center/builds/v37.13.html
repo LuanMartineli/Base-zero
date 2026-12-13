@@ -1,0 +1,309 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Base Zero • V37.13 • Soldado urbano</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;background:#0c1016;color:white;font: bold 14px Arial;display:grid;place-items:center;height:100dvh}
+main{width:min(100vw,60dvh);height:100dvh;position:relative;overflow:hidden;background:#9c9994}
+canvas{position:absolute;inset:0}
+header,footer{position:absolute;left:3%;right:3%;z-index:3;background:#10161eed;border:1px solid #ffffff28;padding:10px;border-radius:15px}
+header{top:2%;display:flex;gap:6px;align-items:center}
+footer{bottom:2%;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+button{background:#25303e;color:white;border:none;border-radius:8px;font:bold 14px Arial;padding:0;min-height:37px;cursor:pointer}
+header button{width:38px;font-size:17px}
+#title{flex:1;min-width:0}
+small{display:block;font-size:10px;color:#b8c8d7;letter-spacing:1px;margin-bottom:4px}
+#tag{font-size:clamp(12px,3.4vw,17px)}
+footer button{border-bottom:3px solid var(--tone)}
+footer button[aria-pressed=true]{color:white;background:#101722;outline:2px solid var(--tone)}
+#go{position:absolute;z-index:3;width:74%;left:13%;top:65%;background:#c2f566;color:#101719;min-height:46px;font-size:16px;box-shadow:0 4px 0 #506b27}
+#hint{position:absolute;z-index:2;top:13%;text-align:center;width:100%;pointer-events:none}
+#hint span{display:inline-block;padding:6px 10px;border-radius:9px;background:#10161edb;font-size:12px}
+.badge{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-100%);font-size:clamp(10px,2.8vw,13px);border-bottom:2px solid var(--tone);background:#10161ef2;border-radius:6px;padding:4px 4px;white-space:nowrap}
+@media(max-height:620px){footer button{min-height:27px}footer,header{padding:5px}#hint{top:15%}}
+</style><main><header><div id=title><small>BASE ZERO / V37.13</small><div id=tag></div></div><button id=skin aria-label="Ver soldado urbano" style="font-size:11px;width:58px">SKIN 01</button><small id=fps></small><button id=sound aria-label="Som">🔊</button><button id=pause aria-label="Pausa">II</button></header>
+<div id=hint><span></span></div><button id=go>INICIAR TESTE</button><footer></footer></main>
+<script type=module>
+import * as T from './t.js'
+const $=s=>document.querySelector(s),main=$('main'),go=$('#go'),tag=$('#tag'),pause=$('#pause'),scene=new T.Scene,c=new T.PerspectiveCamera(57,1,.1,150),r=new T.WebGLRenderer({alpha:true,antialias:true})
+main.append(r.domElement);r.setPixelRatio(Math.min(devicePixelRatio,2))
+function resize(){c.aspect=main.clientWidth/main.clientHeight;c.fov=Math.max(57,2*Math.atan(.24/c.aspect)*180/Math.PI);c.updateProjectionMatrix();r.setSize(main.clientWidth,main.clientHeight)}
+onresize=resize;resize();c.position.set(0,10,11);c.lookAt(0,0,-5);scene.fog=new T.FogExp2(0xb6a69d,.018)
+scene.add(new T.HemisphereLight(0xfffaff,0xa59bea,1.9));let light=new T.DirectionalLight(0xffeed1,2.2);light.position.set(-6,10,4);scene.add(light)
+const cube=new T.BoxGeometry,materials={}
+function box(p,x,y,z,w,h,d,color){let m=new T.Mesh(cube,materials[color]??=new T.MeshStandardMaterial({color}));m.scale.set(w,h,d);m.position.set(x,y,z);p.add(m);return m}
+function group(p,x,z){let g=new T.Group;p.add(g);g.position.set(x,0,z);return g}
+import {buildCity} from './city40.js'
+const animateCity=buildCity(T,scene)
+import {robotFactory,palette} from './robots3712.js'
+const scout=robotFactory(T,scene)
+const base=group(scene,0,2.5)
+import {barricade} from './urban3713.js'
+const guns=barricade(T,base,box,group)
+const soundButton=$('#sound')
+let audio,shotClip,hitClip,muted=false,lastHit=-1
+import {samples} from './shots413.js'
+let shotIndex=0
+function recordedClip(encoded){
+ const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0))
+ const pcm=new DataView(bytes.buffer)
+ const clip=audio.createBuffer(1,bytes.length/2,32000)
+ const out=clip.getChannelData(0)
+ for(let i=0;i<out.length;i++)out[i]=pcm.getInt16(i*2,true)/32768
+ return clip
+}
+function makeHit(){
+ const rate=audio.sampleRate
+ const buffer=audio.createBuffer(1,Math.ceil(rate*.155),rate)
+ const samples=buffer.getChannelData(0)
+ let body=0,air=0
+ const modes=[[891,.34,33],[1627,.52,40],[2543,.38,29],[3961,.25,54],[5730,.18,82]]
+ for(let i=0;i<samples.length;i++){
+   const t=i/rate,n=Math.random()*2-1
+   const fade=Math.min(1,t*9000,(samples.length-i)/(.008*rate))
+   body+=(n-body)*(1-Math.exp(-8700/rate))
+   air+=(n-air)*(1-Math.exp(-31000/rate))
+
+     let ring=0
+     for(const [freq,amp,decay] of modes)ring+=amp*Math.sin(2*Math.PI*freq*t)*Math.exp(-decay*t)
+     samples[i]=fade*Math.tanh(ring+1.9*(air-body)*Math.exp(-320*t))
+ }
+ return buffer
+}
+function enableSound(){
+ if(muted||!window.AudioContext)return
+ try{
+   if(!audio){
+     audio=new AudioContext()
+     shotClip=samples.map(recordedClip)
+     hitClip=makeHit()
+   }
+   if(audio.state!=='running')audio.resume().catch(()=>{})
+ }catch{audio=null}
+}
+function playEffect(hit=false){
+ if(!audio||muted)return
+ const now=audio.currentTime
+ if(hit&&now-lastHit<.035)return
+ if(hit)lastHit=now
+ const count=hit?1:units
+ for(let i=0;i<count;i++){
+   const src=audio.createBufferSource(),gain=audio.createGain()
+   src.buffer=hit?hitClip:shotClip[shotIndex++%shotClip.length]
+   src.playbackRate.value=[1,.87,1.13][i]*(.97+Math.random()*.06)
+   gain.gain.value=hit?.032:(i?.071:.255)*(time<turboEnd?.8:1)
+   src.connect(gain).connect(audio.destination)
+   src.start(now+i*.009)
+ }
+}
+soundButton.onclick=()=>{
+ muted=!muted
+ soundButton.textContent=muted?'🔇':'🔊'
+ soundButton.setAttribute('aria-label',muted?'Ativar som':'Silenciar')
+ enableSound()
+}
+function fire(){
+ if(!aim||clock>0||aim.cool>time)return
+ playEffect()
+ clock=turboEnd>time?.05:.10
+ const p=aim.g.position
+ const facingBoss=units===2&&!aim.el&&enemies.some(e=>e.update&&e.life>0&&Math.abs(p.x-e.g.position.x)<=1.25&&p.z<=e.g.position.z+1.5)
+ const originX=facingBoss?0:guns[0].position.x
+ const dir=new T.Vector3(p.x-originX,0,p.z-2.3).normalize()
+ for(let i=0;i<units;i++){
+   const gun=guns[i]
+   // Preserve the V41 collision path. Only the tracer starts at the visual tip.
+   const g=group(scene,gun.position.x,2.3)
+   g.position.y=.62
+   gun.rotation.y=g.rotation.y=Math.atan2(-dir.x,-dir.z)
+   const origin=gun.muzzlePoint.getWorldPosition(new T.Vector3())
+   gun.pendingFlash=true
+   gun.muzzleFlash.scale.setScalar(.54)
+   const tracer=box(g,0,0,0,.12,.12,.68,turboEnd>time?0xff79fc:0x55ffff)
+   const offset=g.worldToLocal(origin)
+   tracer.position.copy(offset)
+   tracer.position.z-=.34
+   shots.push({g,tracer,offset,born:time,dir,turbo:time<turboEnd,damage:boosted()?1.2:1,rank:units,bonus:i===0&&aim.el?aim:null,hits:new Set()})
+ }
+}
+const flash=new T.MeshBasicMaterial({color:0xfff6b8})
+function react(e,turbo){
+ e.hit=time
+ // Keep the armor visible between hits, even at full Turbo speed.
+ if(level===6&&e.update&&turbo&&time-e.flashAt<.14)return
+ e.flashAt=time
+ e.g.traverse(part=>{if(part.geometry===cube||part.userData.shell){
+   part.original??=part.material
+   part.material=flash
+ }})
+}
+function animateHit(e){
+ if(e.hit===undefined)return
+ const t=Math.min(1,(time-e.hit)/.18)
+ e.g.rotation.x=.16*Math.sin(t*Math.PI)
+ e.g.position.y=.09*Math.sin(t*Math.PI)
+ if(time-e.flashAt>(level===6&&e.update ? .022 : .18*.31))e.g.traverse(part=>{if(part.original)part.material=part.original})
+ if(t===1)e.hit=undefined
+}
+const units=1,turboEnd=0,boosted=()=>false,level=1
+let time=0,aim=null,clock=0,shots=[],enemies=[],stage=0,running=false,done=false,delay=0
+const names=palette.map((_,i)=>'V'+(i+1)).concat('×24','Mix')
+let selected=0
+const title=()=>stage===11?'Misto':names[selected]
+const count=()=>stage===11?30:stage===10?24:3
+const nav=$('footer'),hint=$('#hint span'),gun=guns[0]
+guns.slice(1).forEach(g=>g.visible=false)
+let close=true,frames=0,since=0
+function camera(){
+ base.visible=!close
+ if(close){c.position.set(0,1.8,6.9);c.lookAt(0,.72,0)}
+ else{c.position.set(0,10,11);c.lookAt(0,0,-5)}
+ c.updateMatrixWorld()
+}
+const wrecks=[]
+function clearShots(){
+ aim=null;clock=0;gun.rotation.y=0;gun.pendingFlash=false;gun.muzzleFlash.visible=false
+ for(const shot of shots)scene.remove(shot.g)
+ shots=[]
+}
+const preview=gun.soldier.clone()
+preview.position.set(0,0,0)
+scene.add(preview)
+let inspectAt
+function inspect(){
+ inspectAt=performance.now()
+ start(selected,false)
+ go.style.top="72%";preview.visible=true
+ for(const e of enemies){e.g.visible=false;e.badge.hidden=true}
+ c.position.set(0,1.18,3.48);c.lookAt(0,.60,0)
+ tag.textContent='Soldado urbano'
+ hint.textContent='Skin 01 • Selecione uma classe ou inicie o teste'
+}
+$('#skin').onclick=inspect
+function start(i,play){
+ go.style.top="";preview.visible=false
+ clearShots()
+ for(const w of wrecks.splice(0))scene.remove(w.g)
+ for(const e of enemies){scene.remove(e.g);e.badge.remove()}
+ enemies=[];stage=i;done=false;delay=0
+ close=!play
+ camera()
+ if(i<10)selected=i
+ tag.textContent=title()+' · '+count()+' robôs'
+ for(const [n,b] of [...nav.children].entries())b.setAttribute('aria-pressed',String(n===i))
+ const crowd=i>=10,cols=i===11?5:4
+ for(let j=0;j<count();j++){
+  const type=i===11?j:selected*3+j%3
+  const tier=Math.floor(type/3),life=type+2,row=Math.floor(j/cols)
+  const x=crowd?(j%cols-(cols-1)/2)*6.4/cols:(j-1)*(close?1.08:2.33)
+  const g=scout(x,close?0:crowd?-4-3*row:-6,life)
+  g.scale.setScalar(close?1:crowd?1.09:1.65)
+  const badge=document.createElement('div')
+  badge.className='badge';badge.hidden=crowd
+  badge.style.setProperty('--tone',palette[tier]);main.append(badge)
+  enemies.push({g,life,badge,tier,name:names[tier]+'.'+(type%3+1),stop:crowd?-.6-2.35*row:-.65})
+ }
+ toggle(play)
+}
+function toggle(run){
+ aim=null;running=run;go.hidden=run;pause.disabled=done||close;pause.textContent=run?'II':'▶'
+ go.textContent=done?'REPETIR TESTE':close?'INICIAR TESTE':'CONTINUAR'
+ hint.textContent=done?'Teste concluído':run?'Segure e arraste para mirar • Base protegida':close?'×24 repete a classe • Mix reúne os 30':'Pausado'
+ frames=0;since=performance.now()
+}
+names.forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=name
+ b.style.setProperty('--tone',palette[i]||'#bdf65a')
+ b.onclick=()=>{enableSound();start(i,i>=10)}
+ nav.append(b)
+})
+go.onclick=()=>{enableSound();if(done||close)start(stage,true);else toggle(true)}
+pause.onclick=()=>{enableSound();toggle(!running)}
+document.onvisibilitychange=()=>{if(document.hidden&&running)toggle(false)}
+const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),-.62)
+function point(e){
+ const rect=main.getBoundingClientRect()
+ const p=new T.Vector3()
+ ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},c)
+ ray.ray.intersectPlane(plane,p);p.z=Math.min(p.z,1.4)
+ // Account for the height of each model when a finger touches its upper half.
+ for(const target of enemies){
+  const pos=target.g.position,scale=target.g.scale.x
+  const head=pos.clone().setY(1.34*scale).project(c),foot=pos.clone().project(c)
+  const x=2*(e.clientX-rect.left)/rect.width-1,y=1-2*(e.clientY-rect.top)/rect.height
+  const k=Math.max(0,Math.min(1,(y-foot.y)/(head.y-foot.y)))
+  const w=pos.clone();w.x+=scale*(.33+.017*target.tier);w.project(c)
+  if(y>=foot.y&&y<=head.y&&Math.abs(x-(foot.x+(head.x-foot.x)*k))<=w.x-foot.x){
+   p.copy(pos);break
+  }
+ }
+ aim={g:{position:p}}
+}
+const canvas=r.domElement
+canvas.onpointerdown=e=>{if(running&&e.isPrimary&&!delay){canvas.setPointerCapture(e.pointerId);point(e);fire()}}
+canvas.onpointermove=e=>{if(aim&&e.isPrimary)point(e)}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.isPrimary)aim=null}
+function step(dt){
+ time+=dt
+ for(let i=wrecks.length-1;i>=0;i--){
+  const {g,at}=wrecks[i],u=(time-at)/.32
+  if(u>=1){scene.remove(g);wrecks.splice(i,1);continue}
+  if(u>.14)g.traverse(p=>{if(p.original)p.material=p.original})
+  g.rotation.x=-1.5*u;g.position.y=-.36*u*u
+ }
+ if(delay){
+  if(time>=delay){
+   done=true;toggle(false)
+  }
+  return
+ }
+ for(const e of enemies){
+  const g=e.g,stop=e.stop
+  if(g.position.z<stop){
+   g.position.z=Math.min(stop,g.position.z+dt*.86)
+   if(g.walk)g.walk(time);else g.feet.forEach((f,j)=>f.position.z=Math.sin(time*10+j*Math.PI)*.13)
+   if(g.position.z===stop&&g.walk)for(const limb of g.children.slice(3)){limb.rotation.x=0;if(limb.children[0])limb.children[0].rotation.x=0}
+  }
+  animateHit(e)
+ }
+ clock-=dt;fire()
+ shots=shots.filter(({g,dir,offset,tracer,born})=>{
+  const p=g.position,seg=new T.Line3(p.clone(),p.addScaledVector(dir,38*dt))
+  if(!tracer.started){tracer.started=true;tracer.position.z+=dt*38}
+  else{const f=Math.max(0,1-(time-born)*6);tracer.position.copy(offset).multiplyScalar(f);tracer.position.z-=.34*f}
+  for(const e of enemies){
+   const center=e.g.position.clone().setY(.62)
+   if(!e.life||seg.closestPointToPoint(center,true,new T.Vector3()).distanceTo(center)>(stage>=10?.52:.74))continue
+   e.life--;playEffect(true);react(e,false)
+   if(!e.life){e.badge.remove();wrecks.push({g:e.g,at:time})}
+   scene.remove(g);return false
+  }
+  if(p.z< -24||Math.abs(p.x)>6){scene.remove(g);return false}
+  return true
+ })
+ enemies=enemies.filter(e=>e.life)
+ if(!enemies.length){clearShots();delay=time+.69}
+}
+let last=0
+function draw(t){
+ const dt=Math.min(.06,(t-last)/1000);last=t;c.updateMatrixWorld()
+ if(preview.visible)preview.rotation.y=(t-inspectAt)*.00064-.8
+ if(running)step(dt)
+ if(gun.pendingFlash){gun.pendingFlash=false;gun.litUntil=time+.042}
+ gun.muzzleFlash.visible=running&&!delay&&time<gun.litUntil
+ for(const e of enemies){
+  if(stage>=10)continue
+  if(close)e.g.rotation.y=.5*Math.sin(t*.001)
+  const v=e.g.position.clone().setY(1.42*e.g.scale.x).project(c)
+  e.badge.style.left=(v.x+1)*50+'%';e.badge.style.top=(1-v.y)*50+'%'
+  const str=e.name+' · '+e.life+' HP'
+  if(e.badge.textContent!==str)e.badge.textContent=str
+ }
+ frames++
+ if(t-since>=1000){
+  $('#fps').textContent=Math.round(frames*1000/(t-since))+' FPS'
+  if(running)tag.textContent=title()+' · '+enemies.length+' / '+count()
+  frames=0;since=t
+ }
+ animateCity(t/1000);r.render(scene,c);requestAnimationFrame(draw)
+}
+inspect();draw(0)
+</script></html>
