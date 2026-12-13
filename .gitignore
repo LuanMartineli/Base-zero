@@ -1,0 +1,12 @@
+.devcenter-sign/
+*.p12
+*.jks
+*.keystore
+*.pem
+*.apk
+.env*
+android/assets/
+android/classes/
+android/dex/
+android/resources.zip
+node_modules/

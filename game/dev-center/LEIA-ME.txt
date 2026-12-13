@@ -1,0 +1,5 @@
+BASE ZERO | DEV CENTER 1.1
+Para usar o backup, extraia o ZIP e execute python3 -m http.server 8000 --bind 127.0.0.1 na pasta com index.html. Abra http://localhost:8000/ no navegador.
+Os arquivos em builds são cópias de teste com progresso independente. Os dois arquivos fase*.html são cópias adaptadas para atalhos. Os arquivos em originais/ no ZIP mantêm o código inicial e os nomes de cada versão.
+O histórico em data.js registra códigos antigos, apelidos, descrição, linhagem e SHA-256. A versão V37.0 é a referência da publicação. Novas mecânicas alteram o número principal. Visual, áudio e balanceamento alteram o segundo. Correções alteram o terceiro. Não sobrescreva arquivos anteriores.
+O planejamento é local ao navegador. O ZIP não inclui dados pessoais salvos localmente. Não há um servidor de contas ou implantação automática. Mantenha esta pasta fora da distribuição pública do jogo.
