@@ -420,6 +420,16 @@ const builds=[
   "hash": "677b125501d71201bb9c6a2d1810286882f90e39575a028f60c55e3c2fba015e"
  },
  {
+  "old": "V41.9",
+  "id": "V37.12",
+  "title": "Playtest 3D · 30 robôs de V1.1 a V10.3",
+  "cat": "Visual",
+  "parent": "V37.11",
+  "branch": "Principal",
+  "url": "builds/v37.12.html",
+  "hash": "37d18d528f29d6f9614156423f92937011fbcd139c2320b1a94e33863e92a8e4"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",
