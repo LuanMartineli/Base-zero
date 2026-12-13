@@ -440,6 +440,16 @@ const builds=[
   "hash": "0eda4306ef746a18479431429ca7ee2a3538752dcbe9dd837088519896a0a7d7"
  },
  {
+  "old": "V38.0",
+  "id": "V38",
+  "title": "Campanha completa · Treinamento e fases 1 a 6",
+  "cat": "Campanha",
+  "parent": "V37.13",
+  "branch": "Principal",
+  "url": "builds/campaign38.html",
+  "hash": "3cb122c6c5767942701fcbc79dd1d2646c9ab45758e4f76905d9cc7a2383301e"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",

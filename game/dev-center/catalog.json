@@ -1,9 +1,10 @@
 {
   "format": 1,
   "assets": {
-    "data.js": "b1db04c1b35f0f0b6ed604a7065ac62da0148f070e3a1f93edbfef531a6b27fa",
+    "data.js": "e3dd385ecca8a949ceaadee286570c2198dff5a01aea5822e2659f6876e34444",
     "builds/barricade41.js": "fde704aa32e85dafdc1a72a1853704a41d9d2aee33d4ec400f0c4973759213ab",
     "builds/barricade411.js": "7c92568e13ca939340825fdcf4b67f199f9a453c61cd2071055f78ca57a34144",
+    "builds/campaign38.html": "3cb122c6c5767942701fcbc79dd1d2646c9ab45758e4f76905d9cc7a2383301e",
     "builds/city.js": "3c54c87ae5e2a072dea9bb46d3badca102b9d0e681f9e22e9787f2ee247e1bb9",
     "builds/city39.js": "be98464798b5421a53fd8fe8ced06a6b4372af0b9cf18f7099536473ba9ae081",
     "builds/city40.js": "e61e69e45923ed719cc178f4bbe2c9e94a0184e053595ae1da1830ecc75b5105",
