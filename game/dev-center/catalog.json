@@ -1,7 +1,7 @@
 {
   "format": 1,
   "assets": {
-    "data.js": "f075bcf0e21c94829854e172e1fa42b75e971a72d4c6d4fd34e79913c5c1ca99",
+    "data.js": "fd6a21586e3c1288ad6675eaafc83c2c8a33322efd5715f2d0f7a24d1d554243",
     "builds/barricade41.js": "fde704aa32e85dafdc1a72a1853704a41d9d2aee33d4ec400f0c4973759213ab",
     "builds/barricade411.js": "7c92568e13ca939340825fdcf4b67f199f9a453c61cd2071055f78ca57a34144",
     "builds/campaign38.1.html": "a803287bd3a550ca5b4bf29c031e8f8274c77464c49cc44c4d4d0e87638a9259",
@@ -11,6 +11,7 @@
     "builds/city40.js": "e61e69e45923ed719cc178f4bbe2c9e94a0184e053595ae1da1830ecc75b5105",
     "builds/fase37.html": "490338e30a60f4aa8e4fd935263f1911c76098e2004a8e7112d52ca9482e4a6f",
     "builds/fase41.5.html": "0c3bc1c861c4cf48155bbae674ec6bf073811cd54852b0b0cf28fbaf197e7661",
+    "builds/lab38.2.html": "0ad039e14e4c7cfb0d077c553c49bf3310a308da7cf0dd1ad15f5742d444b733",
     "builds/pickup.js": "3a3c2139ae5e36f3569d48c6ac6c5f9cdb34f41fbf014a2df0f201c21af4837f",
     "builds/pickup40.js": "e30774101e5d348a1e85aef6d56f865092dd9c4a9de97880c5ca38c7fa17b60f",
     "builds/playtest.html": "96c3fb6534929c3de48a6c42f8ff3e7a273151af33be64415cee3ab8bee219a3",

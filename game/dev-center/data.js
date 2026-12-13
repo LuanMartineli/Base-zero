@@ -460,6 +460,16 @@ const builds=[
   "hash": "a803287bd3a550ca5b4bf29c031e8f8274c77464c49cc44c4d4d0e87638a9259"
  },
  {
+  "old": "V38.2",
+  "id": "V38.2",
+  "title": "Playtest · Cinco armas especiais",
+  "cat": "Mecânica",
+  "parent": "V38.1",
+  "branch": "Principal",
+  "url": "builds/lab38.2.html",
+  "hash": "0ad039e14e4c7cfb0d077c553c49bf3310a308da7cf0dd1ad15f5742d444b733"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",
