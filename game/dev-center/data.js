@@ -450,6 +450,16 @@ const builds=[
   "hash": "3cb122c6c5767942701fcbc79dd1d2646c9ab45758e4f76905d9cc7a2383301e"
  },
  {
+  "old": "V38.1",
+  "id": "V38.1",
+  "title": "Campanha · Chefões sem contador de HP",
+  "cat": "Visual",
+  "parent": "V38",
+  "branch": "Principal",
+  "url": "builds/campaign38.1.html",
+  "hash": "a803287bd3a550ca5b4bf29c031e8f8274c77464c49cc44c4d4d0e87638a9259"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",
