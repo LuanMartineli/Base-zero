@@ -480,6 +480,16 @@ const builds=[
   "hash": "df660ec755b9678256813fb27918c0d865cf9c685af02ed7c606521988815203"
  },
  {
+  "old": "V38.4",
+  "id": "V38.4",
+  "title": "50 missões · Início mais rápido e fases mais curtas",
+  "cat": "Campanha",
+  "parent": "V38.3",
+  "branch": "Principal",
+  "url": "builds/campaign38.4.html",
+  "hash": "5f8fbd52504f8037b8a4375025113643eebe90310670648762ac0793e6f59997"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",
