@@ -470,6 +470,16 @@ const builds=[
   "hash": "0ad039e14e4c7cfb0d077c553c49bf3310a308da7cf0dd1ad15f5742d444b733"
  },
  {
+  "old": "V38.3",
+  "id": "V38.3",
+  "title": "Campanha · 50 missões e cards especiais",
+  "cat": "Campanha",
+  "parent": "V38.2",
+  "branch": "Principal",
+  "url": "builds/campaign38.3.html",
+  "hash": "df660ec755b9678256813fb27918c0d865cf9c685af02ed7c606521988815203"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",
