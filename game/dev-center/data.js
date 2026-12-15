@@ -490,6 +490,16 @@ const builds=[
   "hash": "5f8fbd52504f8037b8a4375025113643eebe90310670648762ac0793e6f59997"
  },
  {
+  "old": "V38.5",
+  "id": "V38.5",
+  "title": "Caixas de madeira na pista · Colisões e desvios",
+  "cat": "Mecânica",
+  "parent": "V38.4",
+  "branch": "Principal",
+  "url": "builds/campaign38.5.html",
+  "hash": "e72859bfe8c0fb2ad35cb80b0140157ca20dbc77be0469f210fb6ad993530e6e"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",
