@@ -1,13 +1,14 @@
 {
   "format": 1,
   "assets": {
-    "data.js": "3d9c3ff0337c9c84a2c91c0dae0bbad58d334339b3a9f96df52968ecb6d12293",
+    "data.js": "34faec1853949bfd46337e5c3b932dcff922121d3a74885a88db5b86165a4798",
     "builds/barricade41.js": "fde704aa32e85dafdc1a72a1853704a41d9d2aee33d4ec400f0c4973759213ab",
     "builds/barricade411.js": "7c92568e13ca939340825fdcf4b67f199f9a453c61cd2071055f78ca57a34144",
     "builds/campaign38.1.html": "a803287bd3a550ca5b4bf29c031e8f8274c77464c49cc44c4d4d0e87638a9259",
     "builds/campaign38.3.html": "df660ec755b9678256813fb27918c0d865cf9c685af02ed7c606521988815203",
     "builds/campaign38.4.html": "5f8fbd52504f8037b8a4375025113643eebe90310670648762ac0793e6f59997",
     "builds/campaign38.5.html": "e72859bfe8c0fb2ad35cb80b0140157ca20dbc77be0469f210fb6ad993530e6e",
+    "builds/campaign38.6.html": "2c3446c83b9de05174a9c327ca1cc74273ef952b05380085a461e8e19227b0db",
     "builds/campaign38.html": "3cb122c6c5767942701fcbc79dd1d2646c9ab45758e4f76905d9cc7a2383301e",
     "builds/city.js": "3c54c87ae5e2a072dea9bb46d3badca102b9d0e681f9e22e9787f2ee247e1bb9",
     "builds/city39.js": "be98464798b5421a53fd8fe8ced06a6b4372af0b9cf18f7099536473ba9ae081",

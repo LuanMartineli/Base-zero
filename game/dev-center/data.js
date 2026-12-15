@@ -500,6 +500,16 @@ const builds=[
   "hash": "e72859bfe8c0fb2ad35cb80b0140157ca20dbc77be0469f210fb6ad993530e6e"
  },
  {
+  "old": "V38.6",
+  "id": "V38.6",
+  "title": "50 missões · Disparos paralelos dos aliados",
+  "cat": "Mecânica",
+  "parent": "V38.5",
+  "branch": "Principal",
+  "url": "builds/campaign38.6.html",
+  "hash": "2c3446c83b9de05174a9c327ca1cc74273ef952b05380085a461e8e19227b0db"
+ },
+ {
   "old": "V42",
   "id": "EXP-MIRA-01",
   "title": "Mira centralizada",
